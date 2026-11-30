@@ -1,4 +1,3 @@
-import { isApiError, isObject } from '@app/components/footer/error-type-guard';
 import { ReadOnlyText } from '@app/components/read-only-info/read-only-info';
 import { useCanEdit } from '@app/hooks/use-can-edit';
 import { useFieldName } from '@app/hooks/use-field-name';
@@ -11,7 +10,7 @@ import { useState } from 'react';
 
 export const SaksnrITr = () => {
   const { trygderettenSaksnummer, id } = useRegistrering();
-  const [setSaksnrITr, { error }] = useSetSaksnrITrMutation();
+  const [setSaksnrITr] = useSetSaksnrITrMutation();
   const [value, setValue] = useState(trygderettenSaksnummer ?? '');
   const validationError = useValidationError(ValidationFieldNames.TRYGDERETTEN_SAKSNUMMER);
   const fieldName = useFieldName(ValidationFieldNames.TRYGDERETTEN_SAKSNUMMER);
@@ -21,8 +20,6 @@ export const SaksnrITr = () => {
     return <ReadOnlyText label={fieldName} value={value} id={ValidationFieldNames.TRYGDERETTEN_SAKSNUMMER} />;
   }
 
-  const mutationError = hasData(error) && isApiError(error.data) ? error.data.detail : undefined;
-
   return (
     <TextField
       size="small"
@@ -30,15 +27,12 @@ export const SaksnrITr = () => {
       id={ValidationFieldNames.TRYGDERETTEN_SAKSNUMMER}
       value={value}
       onChange={(e) => setValue(e.target.value)}
-      error={mutationError ?? validationError}
+      error={validationError}
       onBlur={() => {
-        if (trygderettenSaksnummer !== value || error !== undefined) {
+        if (trygderettenSaksnummer !== value) {
           setSaksnrITr({ id, trygderettenSaksnummer: value });
         }
       }}
     />
   );
 };
-
-const hasData = (error: unknown): error is { data: Record<string, unknown> } =>
-  isObject(error) && 'data' in error && isObject(error.data);
