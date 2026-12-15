@@ -2,9 +2,9 @@ import type { CanBeSelected } from '@app/components/documents/journalpost/docume
 import { JournalpostList } from '@app/components/documents/journalpost/journalpost-list';
 import { UploadDokumenter } from '@app/components/documents/upload/upload-dokumenter';
 import { ToggleItem } from '@app/components/toggle-item/toggle-item';
+import { ENVIRONMENT } from '@app/environment';
 import { useCanEdit } from '@app/hooks/use-can-edit';
 import { useRegistrering } from '@app/hooks/use-registrering';
-import { useGetFeatureToggleQuery } from '@app/redux/api/feature-toggles';
 import { useGetArkiverteDokumenterQuery } from '@app/redux/api/journalposter';
 import { useSetJournalpostIdMutation, useSetSourceMutation } from '@app/redux/api/registreringer/mutations';
 import { Source } from '@app/redux/api/registreringer/types';
@@ -85,21 +85,21 @@ export const Dokumenter = () => {
   );
 };
 
+const IS_2027_OR_LATER = new Date().getFullYear() >= 2027 || !ENVIRONMENT.isProduction;
+
 const AnkeFraTrygderettenButton = () => {
-  const { data: ankeAfter2027Toggle } = useGetFeatureToggleQuery('anke-after-2027');
   const canEdit = useCanEdit();
-  const featureEnabled = ankeAfter2027Toggle?.enabled === true;
 
   const children = (
     <ToggleItem
       value={Source.ANKE}
       icon={<InboxDownIcon aria-hidden />}
       label="Sak fra Trygderetten"
-      disabled={!featureEnabled || !canEdit}
+      disabled={!IS_2027_OR_LATER || !canEdit}
     />
   );
 
-  if (featureEnabled) {
+  if (IS_2027_OR_LATER) {
     return children;
   }
 

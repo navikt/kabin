@@ -11,4 +11,5 @@ export const featureToggleApi = createApi({
   }),
 });
 
+/** @public */
 export const { useGetFeatureToggleQuery } = featureToggleApi;
