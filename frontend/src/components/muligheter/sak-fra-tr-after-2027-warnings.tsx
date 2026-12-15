@@ -1,9 +1,9 @@
 import { InfoBox } from '@app/components/info-box/info-box';
+import { ENVIRONMENT } from '@app/environment';
 import { parseDate } from '@app/functions/date';
 import { useCanEdit } from '@app/hooks/use-can-edit';
 import { useJournalpostFromMulighet } from '@app/hooks/use-journalpost';
 import { useRegistrering } from '@app/hooks/use-registrering';
-import { useGetFeatureToggleQuery } from '@app/redux/api/feature-toggles';
 import { SaksTypeEnum } from '@app/types/common';
 import { isBefore } from 'date-fns';
 
@@ -18,14 +18,12 @@ const getIsTooOld = (date: string | undefined | null) => {
   return isBefore(parseDate(date), START_OF_2027);
 };
 
-const useIsTooNew = (date: string | undefined | null) => {
-  const { data } = useGetFeatureToggleQuery('kabin-fake-date-constraint');
-
+const getIsTooNew = (date: string | undefined | null) => {
   if (date === undefined || date === null) {
     return false;
   }
 
-  const endDate = data?.enabled === true ? FAKE_START_OF_2027 : START_OF_2027;
+  const endDate = ENVIRONMENT.isProduction ? START_OF_2027 : FAKE_START_OF_2027;
 
   return !isBefore(parseDate(date), endDate);
 };
@@ -56,7 +54,7 @@ interface MulighetWarningForSakFraTRBefore2027Props {
 }
 
 export const MulighetWarningForSakFraTRBefore2027 = ({ date, typeId }: MulighetWarningForSakFraTRBefore2027Props) => {
-  const isTooNew = useIsTooNew(date);
+  const isTooNew = getIsTooNew(date);
   const canEdit = useCanEdit();
 
   if (!isTooNew || !canEdit || date === undefined || date === null) {
@@ -97,7 +95,7 @@ export const JournalpostForSakFraTRAfter2027Warning = () => {
 export const JournalpostForSakFraTRBefore2027Warning = () => {
   const { mulighetIsBasedOnJournalpost, typeId } = useRegistrering();
   const { data, isSuccess } = useJournalpostFromMulighet();
-  const isTooNew = useIsTooNew(data?.datoOpprettet);
+  const isTooNew = getIsTooNew(data?.datoOpprettet);
   const canEdit = useCanEdit();
 
   if (!mulighetIsBasedOnJournalpost || !isSuccess || !canEdit) {

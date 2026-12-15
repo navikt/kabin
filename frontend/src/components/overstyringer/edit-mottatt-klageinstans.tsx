@@ -1,13 +1,13 @@
 import { Datepicker } from '@app/components/date-picker/date-picker';
 import { ReadOnlyTime } from '@app/components/read-only-info/read-only-info';
 import { FORMAT } from '@app/domain/date-formats';
+import { ENVIRONMENT } from '@app/environment';
 import { useCanEdit } from '@app/hooks/use-can-edit';
 import { FIELD_NAMES } from '@app/hooks/use-field-name';
 import { useIsUploadedDocuments, useJournalpost } from '@app/hooks/use-journalpost';
 import { useMulighetDate } from '@app/hooks/use-mulighet-date';
 import { useRegistrering } from '@app/hooks/use-registrering';
 import { useValidationError } from '@app/hooks/use-validation-error';
-import { useGetFeatureToggleQuery } from '@app/redux/api/feature-toggles';
 import { useSetMottattKlageinstansMutation } from '@app/redux/api/overstyringer/overstyringer';
 import { SaksTypeEnum } from '@app/types/common';
 import type { IArkivertDocument } from '@app/types/dokument';
@@ -84,9 +84,8 @@ const FromVedtakToJournalpost = () => {
 const From2027ToNow = () => {
   const { overstyringer } = useRegistrering();
   const selectedDate = getSelectedDate(overstyringer.mottattKlageinstans);
-  const { data } = useGetFeatureToggleQuery('kabin-fake-date-constraint');
 
-  const fromDate = data?.enabled === true ? '2026-09-09' : '2027-01-01';
+  const fromDate = ENVIRONMENT.isProduction ? '2027-01-01' : '2026-09-09';
 
   return <RenderEditMottattNav value={selectedDate} fromDate={parseISO(fromDate)} />;
 };
