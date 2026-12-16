@@ -75,8 +75,7 @@ export type IPersonStatus =
   | { status: PartStatusEnum.RESERVERT_I_KRR; date: null };
 
 export type IOrganizationStatus =
-  | { status: PartStatusEnum.DELETED; date: string }
-  | { status: PartStatusEnum.DELT_ANSVAR; date: null };
+  { status: PartStatusEnum.DELETED; date: string } | { status: PartStatusEnum.DELT_ANSVAR; date: null };
 
 interface IPersonPart extends IPartBase {
   type: IdType.FNR;
