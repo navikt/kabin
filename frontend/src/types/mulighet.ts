@@ -71,7 +71,4 @@ export type OtherMulighet = IAnkemulighet | IAnkemulighetAfter2027 | IOmgjøring
 /** Every kind of mulighet. Discriminated by `mulighetTypeId`, except `IAdditionalKabalMulighet`,
  * which is indistinguishable from `IAnkemulighet` - see `MulighetType` for that distinction. */
 export type IMulighet =
-  | IKlagemulighet
-  | OtherMulighet
-  | IBegjæringOmGjenopptakMulighet
-  | IBegjæringOmGjenopptakMulighetAfter2027;
+  IKlagemulighet | OtherMulighet | IBegjæringOmGjenopptakMulighet | IBegjæringOmGjenopptakMulighetAfter2027;
