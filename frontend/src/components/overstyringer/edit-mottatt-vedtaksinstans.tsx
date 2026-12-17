@@ -8,7 +8,7 @@ import { useValidationError } from '@app/hooks/use-validation-error';
 import { useSetMottattVedtaksinstansMutation } from '@app/redux/api/overstyringer/overstyringer';
 import { SaksTypeEnum } from '@app/types/common';
 import { ValidationFieldNames } from '@app/types/validation';
-import { parseISO, subYears } from 'date-fns';
+import { min, parseISO, subDays, subYears } from 'date-fns';
 import { useCallback, useMemo } from 'react';
 
 const ID = ValidationFieldNames.MOTTATT_VEDTAKSINSTANS;
@@ -75,9 +75,14 @@ const RenderEditMottattNav = ({ toDate }: Props) => {
       toDate={parsedToDate}
       id={ID}
       error={error}
-      warningThreshold={ONE_YEAR_AGO}
+      warningThreshold={ALMOST_ONE_YEAR_AGO}
+      dangerThreshold={TWO_YEARS_AGO}
+      fromDate={parsedToDate === undefined ? FIVE_YEARS_AGO : min([FIVE_YEARS_AGO, parsedToDate])}
     />
   );
 };
 
-const ONE_YEAR_AGO = subYears(new Date(), 1);
+// https://nav-it.slack.com/archives/G01CTUC8LSU/p1670942880406489?thread_ts=1670942111.313009&cid=G01CTUC8LSU
+const ALMOST_ONE_YEAR_AGO = subDays(new Date(), 360);
+const TWO_YEARS_AGO = subYears(new Date(), 2);
+const FIVE_YEARS_AGO = subYears(new Date(), 5);
