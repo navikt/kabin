@@ -18,6 +18,7 @@ interface Props {
   toDate?: Date;
   value?: Date;
   warningThreshold?: Date;
+  dangerThreshold?: Date;
   className?: string;
 }
 
@@ -35,6 +36,7 @@ export const Datepicker = ({
   size,
   centuryThreshold = 50,
   warningThreshold,
+  dangerThreshold,
   className,
 }: Props) => {
   const [input, setInput] = useState<string>(value === undefined ? '' : format(value, PRETTY_FORMAT));
@@ -101,7 +103,7 @@ export const Datepicker = ({
         onBlur={onBlur}
         size={size}
       />
-      <Warning date={value} threshold={warningThreshold} />
+      <Warning date={value} warningThreshold={warningThreshold} dangerThreshold={dangerThreshold} />
     </DatePicker>
   );
 };

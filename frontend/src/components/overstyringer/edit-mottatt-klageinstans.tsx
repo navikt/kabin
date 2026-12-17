@@ -12,7 +12,7 @@ import { useSetMottattKlageinstansMutation } from '@app/redux/api/overstyringer/
 import { SaksTypeEnum } from '@app/types/common';
 import type { IArkivertDocument } from '@app/types/dokument';
 import { ValidationFieldNames } from '@app/types/validation';
-import { parseISO, subMonths } from 'date-fns';
+import { parseISO, subMonths, subYears } from 'date-fns';
 import { type JSX, useCallback, useMemo } from 'react';
 
 const ID = ValidationFieldNames.MOTTATT_KLAGEINSTANS;
@@ -124,12 +124,15 @@ const RenderEditMottattNav = ({ value, toDate, fromDate }: Props) => {
       value={value}
       size="small"
       toDate={toDate}
-      fromDate={fromDate}
+      fromDate={fromDate ?? FIVE_YEARS_AGO}
       id={ValidationFieldNames.MOTTATT_KLAGEINSTANS}
       error={error}
       warningThreshold={SIX_MONTHS_AGO}
+      dangerThreshold={TWO_YEARS_AGO}
     />
   );
 };
 
 const SIX_MONTHS_AGO = subMonths(new Date(), 6);
+const TWO_YEARS_AGO = subYears(new Date(), 2);
+const FIVE_YEARS_AGO = subYears(new Date(), 5);
