@@ -15,10 +15,10 @@ import { Box, HStack, Label, Tag, Tooltip, VStack } from '@navikt/ds-react';
 
 interface Props {
   svarbrev: SvarbrevStatus;
-  id: string;
+  behandlingId: string;
 }
 
-export const Svarbrev = ({ svarbrev, id }: Props) => {
+export const Svarbrev = ({ svarbrev, behandlingId }: Props) => {
   const appTheme = useAppTheme();
 
   return (
@@ -41,7 +41,7 @@ export const Svarbrev = ({ svarbrev, id }: Props) => {
             aspectRatio: PDF_ASPECT_RATIO,
             filter: appTheme === AppTheme.DARK ? 'hue-rotate(180deg) invert(1)' : 'none',
           }}
-          data={`${KABAL_API_BASE_PATH}/behandlinger/${id}/dokumenter/mergedocuments/${svarbrev.dokumentUnderArbeidId}/pdf${PDF_PARAMS}`}
+          data={`${KABAL_API_BASE_PATH}/behandlinger/${behandlingId}/dokumenter/mergedocuments/${svarbrev.dokumentUnderArbeidId}/pdf${PDF_PARAMS}`}
           type="application/pdf"
           aria-label={svarbrev.title}
         />

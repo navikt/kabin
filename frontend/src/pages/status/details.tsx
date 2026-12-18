@@ -13,8 +13,8 @@ import type { IStatus } from '@app/types/status';
 import { parseISO } from 'date-fns';
 
 interface Props {
-  id: string;
   status: IStatus;
+  behandlingId: string;
 }
 
 const getJournalpostTitle = (typeId: RegistreringType): string => {
@@ -45,7 +45,7 @@ const getMulighetTitle = (typeId: RegistreringType): string => {
   }
 };
 
-export const StatusDetails = ({ id, status }: Props) => {
+export const StatusDetails = ({ status, behandlingId }: Props) => {
   const {
     typeId,
     source,
@@ -124,7 +124,7 @@ export const StatusDetails = ({ id, status }: Props) => {
         }
       />
 
-      {svarbrev === null ? null : <Svarbrev svarbrev={svarbrev} id={id} />}
+      {svarbrev === null ? null : <Svarbrev svarbrev={svarbrev} behandlingId={behandlingId} />}
     </>
   );
 };

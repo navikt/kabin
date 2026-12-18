@@ -21,7 +21,7 @@ export const Status = ({ registrering, alertText, headingText }: Props) => {
     <main className="w-full max-w-300 pt-4">
       <StatusHeading alertText={alertText} headingText={headingText} behandlingId={behandlingId} registreringId={id} />
       <Container>
-        <DetailsLoader data={data} isLoading={isLoading} id={id} isError={isError} />
+        <DetailsLoader data={data} isLoading={isLoading} isError={isError} behandlingId={behandlingId} />
       </Container>
     </main>
   );
@@ -29,12 +29,12 @@ export const Status = ({ registrering, alertText, headingText }: Props) => {
 
 interface DetailsLoaderProps {
   data: IStatus | undefined;
-  id: string | undefined;
   isLoading: boolean;
   isError: boolean;
+  behandlingId: string;
 }
 
-const DetailsLoader = ({ isLoading, isError, data, id }: DetailsLoaderProps) => {
+const DetailsLoader = ({ isLoading, isError, data, behandlingId }: DetailsLoaderProps) => {
   if (isError) {
     return (
       <LocalAlert status="error" size="small">
@@ -45,9 +45,9 @@ const DetailsLoader = ({ isLoading, isError, data, id }: DetailsLoaderProps) => 
     );
   }
 
-  if (isLoading || data === undefined || id === undefined) {
+  if (isLoading || data === undefined) {
     return <StyledLoader size="3xlarge" title="Laster behandling..." />;
   }
 
-  return <StatusDetails id={id} status={data} />;
+  return <StatusDetails status={data} behandlingId={behandlingId} />;
 };
